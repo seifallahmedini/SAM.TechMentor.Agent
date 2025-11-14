@@ -114,6 +114,8 @@ namespace TechMentorAgent
                 tools: aiTools
             );
 
+            AgentThread thread = agent.GetNewThread();
+
             Console.WriteLine("=== TechMentor Agent Ready ===");
             Console.WriteLine("You can ask questions about GitHub repositories, code, issues, pull requests, and more!");
             Console.WriteLine();
@@ -129,8 +131,13 @@ namespace TechMentorAgent
                 try
                 {
                     Console.WriteLine("\n🤔 Thinking...");
-                    var response = await agent.RunAsync(userInput);
+                    var response = await agent.RunAsync(userInput, thread);
                     Console.WriteLine($"\n💬 Agent: {response.Text}");
+                    //Console.WriteLine($"\n💬 Agent: ");
+                    //await foreach (var update in agent.RunStreamingAsync(userInput))
+                    //{
+                    //    Console.Write(update);
+                    //}
                 }
                 catch (Exception ex)
                 {
